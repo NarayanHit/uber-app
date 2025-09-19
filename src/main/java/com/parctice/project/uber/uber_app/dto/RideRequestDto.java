@@ -19,8 +19,8 @@ public class RideRequestDto {
 
     private Long id;
 
-    private Point pickUpLocation;
-    private Point dropOffLocation;
+    private PointDto pickUpLocation;
+    private PointDto dropOffLocation;
     private PaymentMethod paymentMethod;
 
     private LocalDateTime requestedTime;

@@ -5,11 +5,17 @@ import com.parctice.project.uber.uber_app.entities.Rider;
 import com.parctice.project.uber.uber_app.entities.enums.PaymentMethod;
 import com.parctice.project.uber.uber_app.entities.enums.RideStatus;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDateTime;
 
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 public class RideDto {
 
     private Long id;

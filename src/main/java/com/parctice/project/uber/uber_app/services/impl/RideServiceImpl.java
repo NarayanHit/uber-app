@@ -4,36 +4,47 @@ import com.parctice.project.uber.uber_app.dto.DriverDto;
 import com.parctice.project.uber.uber_app.dto.RideDto;
 import com.parctice.project.uber.uber_app.dto.RideRequestDto;
 import com.parctice.project.uber.uber_app.dto.RiderDto;
+import com.parctice.project.uber.uber_app.entities.Driver;
+import com.parctice.project.uber.uber_app.entities.Ride;
+import com.parctice.project.uber.uber_app.entities.enums.RideStatus;
+import com.parctice.project.uber.uber_app.services.RideService;
 import com.parctice.project.uber.uber_app.services.RiderService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class RideServiceImpl implements RiderService {
+public class RideServiceImpl implements RideService {
 
     @Override
-    public RideRequestDto requestRide(RideRequestDto rideRequestDto) {
+    public Ride getRideById(Long rideId) {
         return null;
     }
 
     @Override
-    public RiderDto cancelRide(Long rideId) {
+    public void matchWithDrivers(RideRequestDto rideRequestDto) {
+
+    }
+
+    @Override
+    public Ride createNewRide(RideRequestDto rideRequestDto, Driver driver) {
         return null;
     }
 
     @Override
-    public DriverDto rateDriver(Long rideId, Integer rating) {
+    public Ride updateRideStatus(Long rideId, RideStatus rideStatus) {
         return null;
     }
 
     @Override
-    public RideDto getMyProfile() {
+    public Page<Ride> getAllRidesOfRider(Long riderId, PageRequest pageRequest) {
         return null;
     }
 
     @Override
-    public List<RideDto> getAllMyRides() {
-        return List.of();
+    public Page<Ride> getAllRidesOfDriver(Long driverId, PageRequest pageRequest) {
+        return null;
     }
 }

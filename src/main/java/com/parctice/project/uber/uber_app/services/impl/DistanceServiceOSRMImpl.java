@@ -8,6 +8,9 @@ import org.springframework.stereotype.Service;
 public class DistanceServiceOSRMImpl implements DistanceService {
     @Override
     public double calculateDistance(Point source, Point destination) {
+    //TO DO
+        // Call the third party api ORSM and will implement the logic to get the distance
+        // between source and destination
         return 0;
     }
 }

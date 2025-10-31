@@ -4,6 +4,8 @@ import com.parctice.project.uber.uber_app.dto.DriverDto;
 import com.parctice.project.uber.uber_app.dto.RideDto;
 import com.parctice.project.uber.uber_app.dto.RideRequestDto;
 import com.parctice.project.uber.uber_app.dto.RiderDto;
+import com.parctice.project.uber.uber_app.entities.Rider;
+import com.parctice.project.uber.uber_app.entities.User;
 
 import java.util.List;
 
@@ -18,4 +20,6 @@ public interface RiderService {
      RideDto getMyProfile();
 
      List<RideDto> getAllMyRides();
+
+     Rider createNewRider(User user);
 }

@@ -19,6 +19,7 @@ public class RideRequestDto {
 
     private Long id;
 
+    // these 3 parameters are mandatory field which we are passing through request body
     private PointDto pickUpLocation;
     private PointDto dropOffLocation;
     private PaymentMethod paymentMethod;

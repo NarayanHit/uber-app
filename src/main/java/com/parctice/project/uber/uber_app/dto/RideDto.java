@@ -1,14 +1,10 @@
 package com.parctice.project.uber.uber_app.dto;
 
-import com.parctice.project.uber.uber_app.entities.Driver;
-import com.parctice.project.uber.uber_app.entities.Rider;
 import com.parctice.project.uber.uber_app.entities.enums.PaymentMethod;
 import com.parctice.project.uber.uber_app.entities.enums.RideStatus;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.CreationTimestamp;
 import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDateTime;
@@ -20,9 +16,9 @@ public class RideDto {
 
     private Long id;
 
-    private Point pickUpLocation;
+    private PointDto pickUpLocation;
 
-    private Point dropOffLocation;
+    private PointDto dropOffLocation;
 
     private LocalDateTime createdTime;
 

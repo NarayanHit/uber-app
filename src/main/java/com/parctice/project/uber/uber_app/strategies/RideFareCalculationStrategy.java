@@ -1,6 +1,5 @@
 package com.parctice.project.uber.uber_app.strategies;
 
-import com.parctice.project.uber.uber_app.dto.RideRequestDto;
 import com.parctice.project.uber.uber_app.entities.RideRequest;
 
 public interface RideFareCalculationStrategy {

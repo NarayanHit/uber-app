@@ -1,6 +1,5 @@
 package com.parctice.project.uber.uber_app.strategies.impl;
 
-import com.parctice.project.uber.uber_app.dto.RideRequestDto;
 import com.parctice.project.uber.uber_app.entities.Driver;
 import com.parctice.project.uber.uber_app.entities.RideRequest;
 import com.parctice.project.uber.uber_app.repositories.DriverRepository;
@@ -20,9 +19,7 @@ public class DriverMatchingHighestRatedDriverStrategy implements DriverMatchingS
     @Override
     public List<Driver> findMatchingDrivers(RideRequest rideRequest) {
 
-        // Here we should get driver instead of driver but as of now we are using rider
-        // but further will check and pass the driver in rideRequest and here will get driver
-       // List<Driver> result =driverRepository.findTenHighestRatedDrivers(rideRequest.getRider());
-        return List.of();
+        return driverRepository.findTenNearbyTopRatedDrivers(rideRequest.getPickUpLocation());
+
     }
 }

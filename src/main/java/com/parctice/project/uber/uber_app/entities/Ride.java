@@ -3,10 +3,11 @@ package com.parctice.project.uber.uber_app.entities;
 import com.parctice.project.uber.uber_app.entities.enums.PaymentMethod;
 import com.parctice.project.uber.uber_app.entities.enums.RideStatus;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.Fetch;
 import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDateTime;
@@ -14,6 +15,8 @@ import java.time.LocalDateTime;
 @Entity
 @Getter
 @Setter
+@AllArgsConstructor
+@NoArgsConstructor
 public class Ride {
 
     @Id

@@ -3,7 +3,6 @@ package com.parctice.project.uber.uber_app.services.impl;
 import com.parctice.project.uber.uber_app.dto.DriverDto;
 import com.parctice.project.uber.uber_app.dto.SignupDto;
 import com.parctice.project.uber.uber_app.dto.UserDto;
-import com.parctice.project.uber.uber_app.entities.Rider;
 import com.parctice.project.uber.uber_app.entities.User;
 import com.parctice.project.uber.uber_app.entities.enums.Role;
 import com.parctice.project.uber.uber_app.exceptions.RuntimeConflictException;
@@ -13,6 +12,7 @@ import com.parctice.project.uber.uber_app.services.RiderService;
 import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Set;
 
@@ -30,11 +30,14 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
+    @Transactional
     public UserDto signUp(SignupDto signupDto) {
-        // Check if user already exists
-         userRepository.findByEmail(signupDto.getEmail())
-                 .orElseThrow(() -> new RuntimeConflictException("Cannot singUp, User already exists with email: " + signupDto.getEmail()));
-
+        // Check if user already exists if so then throw an exception
+       User user=  userRepository.findByEmail(signupDto.getEmail())
+                 .orElse(null);
+       if(user!=null){
+              throw new RuntimeConflictException("Cannot singUp, User already exists with email: " + signupDto.getEmail());
+       }
         User mappedUser = modelMapper.map(signupDto, User.class);
         mappedUser.setRoles(Set.of(Role.RIDER));
         User savedUser = userRepository.save(mappedUser);
@@ -53,4 +56,4 @@ public class AuthServiceImpl implements AuthService {
     public DriverDto onboardDriver(Long userId) {
         return null;
     }
-}
+ }

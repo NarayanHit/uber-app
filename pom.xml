@@ -51,14 +51,27 @@
                     <scope>provided</scope>
                 </dependency>
 
-
-                <!-- https://mvnrepository.com/artifact/org.hibernate/hibernate-spatial -->
+                <!-- Hibernate Spatial + JTS for geometry support -->
                 <dependency>
-                    <groupId>org.hibernate</groupId>
+                    <groupId>org.hibernate.orm</groupId>
                     <artifactId>hibernate-spatial</artifactId>
-                    <version>7.0.1.Final</version>
-                    <type>pom</type>
+                    <version>6.6.26.Final</version>
                 </dependency>
+
+                <!-- JTS Geometry Library -->
+                <dependency>
+                    <groupId>org.locationtech.jts</groupId>
+                    <artifactId>jts-core</artifactId>
+                    <version>1.18.2</version>
+                </dependency>
+
+                <!-- PostGIS JDBC Driver -->
+                <dependency>
+                    <groupId>net.postgis</groupId>
+                    <artifactId>postgis-jdbc</artifactId>
+                    <version>2.5.1</version>
+                </dependency>
+
                 <!-- https://mvnrepository.com/artifact/org.modelmapper/modelmapper -->
                 <dependency>
                     <groupId>org.modelmapper</groupId>

@@ -3,12 +3,8 @@ package com.parctice.project.uber.uber_app.configs;
 
 import com.parctice.project.uber.uber_app.dto.PointDto;
 import com.parctice.project.uber.uber_app.utils.GeometryUtil;
-import org.geolatte.geom.Position;
-import org.geolatte.geom.builder.DSL;
 import org.locationtech.jts.geom.Point;
 import org.modelmapper.ModelMapper;
-import org.modelmapper.Converter;
-import org.modelmapper.spi.MappingContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

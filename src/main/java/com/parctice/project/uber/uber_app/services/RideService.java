@@ -3,10 +3,10 @@ package com.parctice.project.uber.uber_app.services;
 import com.parctice.project.uber.uber_app.dto.RideRequestDto;
 import com.parctice.project.uber.uber_app.entities.Driver;
 import com.parctice.project.uber.uber_app.entities.Ride;
+import com.parctice.project.uber.uber_app.entities.RideRequest;
 import com.parctice.project.uber.uber_app.entities.enums.RideStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.jaxb.SpringDataJaxb;
 
 public interface RideService {
 
@@ -14,9 +14,9 @@ public interface RideService {
 
     void matchWithDrivers(RideRequestDto rideRequestDto);
 
-    Ride createNewRide(RideRequestDto rideRequestDto, Driver driver);
+    Ride createNewRide(RideRequest rideRequest, Driver driver);
 
-    Ride updateRideStatus(Long rideId, RideStatus rideStatus);
+    Ride updateRideStatus(Ride ride, RideStatus rideStatus);
 
     Page<Ride> getAllRidesOfRider(Long riderId, PageRequest pageRequest);
 

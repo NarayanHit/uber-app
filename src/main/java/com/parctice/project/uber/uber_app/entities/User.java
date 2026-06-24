@@ -22,12 +22,10 @@ public class User {
 
     private String password;
 
+    private String username;
+
     @ElementCollection(fetch = FetchType.LAZY)
     @Enumerated(EnumType.STRING)
-    @CollectionTable(
-            name = "app_user_roles",
-            joinColumns = @JoinColumn(name = "app_user_id")
-    )
     @Column(name = "role")
     private Set<Role> roles;
 

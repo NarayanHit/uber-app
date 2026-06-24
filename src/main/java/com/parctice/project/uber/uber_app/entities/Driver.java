@@ -23,7 +23,7 @@ public class Driver {
     private Boolean available;
 
     @Column(columnDefinition = "GEOMETRY(Point, 4326)")
-    Point currentLocation;
+    private Point currentLocation;
 
 
 }
